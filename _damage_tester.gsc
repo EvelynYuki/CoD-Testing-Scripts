@@ -2,8 +2,14 @@
 
 init()
 {
+    if ( GetDvar( "print_zombie_health" ) == "" )
+    {
+        SetDvar( "print_zombie_health", "1" );
+    }
+
     level.zombie_team = "axis";
     level thread attach_health_watchers();
+    level thread print_zombie_health();
 }
 
 attach_health_watchers()
@@ -46,8 +52,23 @@ health_watcher()
 
             if ( damage != 1 )
             {
-                IPrintLnBold( "Damage: " + damage );
+                iPrintLnBold( "Damage: " + damage );
             }
         }
+    }
+}
+
+print_zombie_health()
+{
+    while ( true )
+    {
+        wait 3;
+
+        if ( GetDvar( "print_zombie_health" ) == "0" )
+        {
+            continue;
+        }
+
+        iPrintLn( "Zombie Health: " + level.zombie_health );
     }
 }
